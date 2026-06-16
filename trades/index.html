@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marsh Plumbing & Heating | Middlesbrough & Teesside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B2A;--navy-mid:#1B2F45;--navy-light:#243B55;
+  --orange:#E8621A;--orange-light:#F07A38;
+  --white:#FFFFFF;--off-white:#F5F7FA;--light:#EAF0F6;
+  --muted:#6B7C8D;--border:rgba(13,27,42,.1);
+  --ff-d:'Barlow Condensed',sans-serif;--ff-b:'Barlow',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--navy);font-family:var(--ff-b);font-weight:400;line-height:1.7;font-size:16px;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.25rem 2.5rem;display:flex;align-items:center;justify-content:space-between;transition:all .35s;background:transparent}
+nav.scrolled{background:rgba(13,27,42,.97);backdrop-filter:blur(10px);padding:1rem 2.5rem}
+.logo{font-family:var(--ff-d);font-weight:700;font-size:1.375rem;color:var(--white);text-decoration:none;letter-spacing:.02em;text-transform:uppercase}
+.logo em{color:var(--orange);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-call{background:var(--orange)!important;color:var(--white)!important;padding:.5rem 1.25rem;font-weight:600!important;transition:opacity .2s!important}
+.nav-call:hover{opacity:.88!important}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;z-index:300}
+.ham span{display:block;width:22px;height:1.5px;background:var(--white);transition:all .3s}
+.ham.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.mob-nav{display:none;position:fixed;inset:0;background:var(--navy);z-index:250;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mob-nav.open{display:flex}
+.mob-nav a{color:var(--white);text-decoration:none;font-family:var(--ff-d);font-size:2rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.mob-nav a:hover{color:var(--orange)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:7rem 2.5rem 5rem;overflow:hidden;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 50%,var(--navy-light) 100%)}
+.hero-pattern{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none}
+.hero-glow{position:absolute;top:20%;right:10%;width:500px;height:500px;background:radial-gradient(circle,rgba(232,98,26,.15) 0%,transparent 65%);pointer-events:none}
+.hero-inner{max-width:1160px;margin:0 auto;width:100%;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--orange);color:var(--white);padding:.4rem .875rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-title{font-family:var(--ff-d);font-weight:700;font-size:clamp(3rem,8vw,6rem);line-height:.95;letter-spacing:.01em;color:var(--white);text-transform:uppercase;margin-bottom:1.25rem}
+.hero-title span{color:var(--orange)}
+.hero-sub{font-size:1.0625rem;color:rgba(255,255,255,.7);max-width:520px;margin-bottom:2.5rem;line-height:1.75}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn-orange{background:var(--orange);color:var(--white);border:none;padding:1rem 2.25rem;font-family:var(--ff-b);font-size:.875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:opacity .2s}
+.btn-orange:hover{opacity:.88}
+.btn-outline-white{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.3);padding:1rem 2.25rem;font-family:var(--ff-b);font-size:.875rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:border-color .2s}
+.btn-outline-white:hover{border-color:rgba(255,255,255,.7)}
+.hero-trust{display:flex;gap:2.5rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.625rem;color:rgba(255,255,255,.8);font-size:.875rem;font-weight:500}
+.trust-icon{color:var(--orange);font-size:1.1rem}
+
+/* EMERGENCY BANNER */
+.emergency{background:var(--orange);padding:1rem 2.5rem;text-align:center}
+.emergency-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.emergency p{color:var(--white);font-weight:600;font-size:.9375rem;letter-spacing:.02em}
+.emergency a{color:var(--white);font-size:1.1rem;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+
+/* SECTIONS */
+.section{padding:6rem 2.5rem}
+.inner{max-width:1160px;margin:0 auto}
+.s-label{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:.875rem;margin-bottom:.9rem;font-weight:600}
+.s-label::before{content:'';display:block;width:28px;height:2px;background:var(--orange);flex-shrink:0}
+.s-title{font-family:var(--ff-d);font-weight:700;font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;color:var(--navy);text-transform:uppercase;letter-spacing:.02em}
+
+/* SERVICES */
+.services-bg{background:var(--off-white)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem}
+.service-card{background:var(--white);padding:2rem;transition:background .2s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.service-card:hover{background:var(--off-white)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.service-name{font-family:var(--ff-d);font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em;color:var(--navy);margin-bottom:.5rem}
+.service-desc{font-size:.875rem;color:var(--muted);line-height:1.6}
+.service-price{margin-top:1rem;font-size:.8rem;font-weight:600;color:var(--orange);letter-spacing:.06em;text-transform:uppercase}
+
+/* WHY US */
+.why-bg{background:var(--navy)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-top:3rem}
+.why-left{}
+.why-item{display:flex;gap:1.25rem;padding:1.25rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.why-item:last-child{border-bottom:none}
+.why-num{font-family:var(--ff-d);font-weight:700;font-size:2.5rem;color:var(--orange);line-height:1;flex-shrink:0;width:48px}
+.why-text{}
+.why-text strong{display:block;font-family:var(--ff-d);font-size:1.125rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--white);margin-bottom:.25rem}
+.why-text p{font-size:.875rem;color:rgba(255,255,255,.6);line-height:1.6}
+.why-right{background:var(--navy-mid);padding:2.5rem;border-left:4px solid var(--orange)}
+.why-quote{font-family:var(--ff-d);font-size:1.75rem;font-weight:600;color:var(--white);line-height:1.3;margin-bottom:1.25rem;text-transform:uppercase}
+.why-body{font-size:.9rem;color:rgba(255,255,255,.65);line-height:1.75}
+.why-body p+p{margin-top:1rem}
+.why-sig{margin-top:1.75rem;font-size:.8rem;color:var(--orange);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.why-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1);margin-top:1.5rem}
+.wstat{background:var(--navy-mid);padding:1.25rem;text-align:center}
+.wstat-n{font-family:var(--ff-d);font-weight:700;font-size:2rem;color:var(--orange);display:block;line-height:1}
+.wstat-l{font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.06em;margin-top:.3rem;display:block;text-transform:uppercase}
+
+/* REVIEWS */
+.reviews-bg{background:var(--white)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.rev-card{padding:1.75rem;border:1px solid var(--border);position:relative;transition:border-color .25s;border-top:3px solid transparent}
+.rev-card:hover{border-top-color:var(--orange);border-color:rgba(232,98,26,.2)}
+.rev-stars{color:var(--orange);font-size:.875rem;letter-spacing:.1em;margin-bottom:1rem}
+.rev-text{font-size:.9375rem;color:var(--navy);line-height:1.75;font-style:italic;margin-bottom:1.25rem}
+.rev-bottom{display:flex;justify-content:space-between;align-items:center}
+.rev-name{font-size:.8125rem;font-weight:600;color:var(--navy)}
+.rev-source{font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* CONTACT */
+.contact-bg{background:var(--off-white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:7rem;align-items:flex-start}
+.info-row{padding:1.1rem 0;border-bottom:1px solid var(--border)}
+.info-lbl{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.4rem;font-weight:600}
+.info-val{font-size:.9375rem;color:var(--navy);line-height:1.65}
+.info-val a{color:var(--navy);text-decoration:none;transition:color .2s}
+.info-val a:hover{color:var(--orange)}
+.map-wrap{margin-top:1.75rem;overflow:hidden;border:1px solid var(--border)}
+.map-visual{height:160px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px}
+.map-pin{width:32px;height:32px;background:var(--orange);border-radius:50% 50% 50% 0;transform:rotate(-45deg);position:relative;z-index:1}
+.map-pin::after{content:'';width:12px;height:12px;background:var(--white);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.map-cta{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.25rem;background:var(--white);border-top:1px solid var(--border);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);text-decoration:none;transition:background .2s;font-weight:600}
+.map-cta:hover{background:var(--light)}
+.form{display:flex;flex-direction:column}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f-group{display:flex;flex-direction:column;margin-bottom:1rem}
+.f-group label{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;font-weight:600}
+.f-group input,.f-group select,.f-group textarea{background:var(--white);border:1px solid var(--border);color:var(--navy);padding:.75rem 1rem;font-family:var(--ff-b);font-size:.875rem;width:100%;outline:none;transition:border-color .2s;-webkit-appearance:none;border-radius:0;appearance:none}
+.f-group input::placeholder{color:var(--muted)}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{border-color:var(--orange)}
+.f-group select option{background:var(--white);color:var(--navy)}
+.f-group textarea{resize:vertical;min-height:100px}
+.f-submit{background:var(--orange);color:var(--white);border:none;padding:1rem;font-family:var(--ff-b);font-size:.875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;width:100%;margin-top:.25rem;transition:opacity .2s}
+.f-submit:hover{opacity:.88}
+.f-submit:disabled{opacity:.65;cursor:default}
+
+/* FOOTER */
+footer{background:var(--navy);padding:2.75rem 2.5rem;border-top:3px solid var(--orange)}
+.foot-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.foot-logo{font-family:var(--ff-d);font-weight:700;font-size:1.25rem;color:var(--white);text-transform:uppercase;letter-spacing:.02em}
+.foot-logo em{color:var(--orange);font-style:normal}
+.foot-copy{font-size:.78rem;color:rgba(255,255,255,.35)}
+.foot-links{display:flex;gap:1.5rem;list-style:none}
+.foot-links a{color:rgba(255,255,255,.35);text-decoration:none;font-size:.78rem;transition:color .2s}
+.foot-links a:hover{color:var(--white)}
+
+/* FADE */
+.fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.fade.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* MOBILE */
+@media(max-width:900px){
+  .nav-links{display:none}.ham{display:flex}
+  .hero-trust{gap:1.25rem}
+  .services-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr;gap:3rem}
+  .why-stats{grid-template-columns:repeat(3,1fr)}
+  .rev-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:3rem}
+  .f-row{grid-template-columns:1fr}
+  .section{padding:4.5rem 1.5rem}
+  .emergency-inner{flex-direction:column;gap:.5rem}
+  .foot-inner{flex-direction:column;text-align:center}
+  .foot-links{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">Marsh <em>Plumbing</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a class="nav-call" href="tel:01642000000">📞 01642 000 000</a></li>
+  </ul>
+  <button class="ham" id="ham" aria-label="Toggle menu" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-nav" id="mobNav">
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#contact" onclick="closeNav()">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">⚡ 24/7 Emergency Callouts Available</div>
+    <h1 class="hero-title">Teesside's<br>Trusted <span>Plumbers.</span></h1>
+    <p class="hero-sub">Boiler repairs, bathroom installations, leaks, and full heating systems — all carried out by Gas Safe registered engineers with over 15 years on Teesside.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-orange">Get a Free Quote</a>
+      <a href="tel:01642000000" class="btn-outline-white">Call Now — 01642 000 000</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-icon">✓</span>Gas Safe Registered</div>
+      <div class="trust-item"><span class="trust-icon">✓</span>15+ Years Experience</div>
+      <div class="trust-item"><span class="trust-icon">✓</span>Free Quotes</div>
+      <div class="trust-item"><span class="trust-icon">✓</span>All Work Guaranteed</div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY BANNER -->
+<div class="emergency">
+  <div class="emergency-inner">
+    <p>🚨 Boiler broken? Burst pipe? We cover emergency callouts across Teesside 24/7.</p>
+    <a href="tel:01642000000">Call 01642 000 000 now →</a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="inner">
+    <div class="s-label">What We Do</div>
+    <h2 class="s-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card fade">
+        <span class="service-icon">🔥</span>
+        <div class="service-name">Boiler Repairs & Servicing</div>
+        <p class="service-desc">All boiler makes and models. Annual servicing, fault diagnosis, repairs, and full replacements. Gas Safe certified engineers only.</p>
+        <div class="service-price">From £85 · Same-day available</div>
+      </div>
+      <div class="service-card fade d1">
+        <span class="service-icon">🚿</span>
+        <div class="service-name">Bathroom Installations</div>
+        <p class="service-desc">Full bathroom strip-outs and refits. Supply and fit or fit-only. Tiling, plumbing, and finishing all handled by our team.</p>
+        <div class="service-price">Free quote · Full project management</div>
+      </div>
+      <div class="service-card fade d2">
+        <span class="service-icon">💧</span>
+        <div class="service-name">Leaks & Emergency Repairs</div>
+        <p class="service-desc">Burst pipes, dripping taps, leaking radiators — we respond fast. 24/7 emergency callouts across Middlesbrough and Teesside.</p>
+        <div class="service-price">24/7 emergency · 1 hour response</div>
+      </div>
+      <div class="service-card fade">
+        <span class="service-icon">🏠</span>
+        <div class="service-name">Central Heating Systems</div>
+        <p class="service-desc">New heating system installations, power flushing, radiator upgrades, and full system replacements. 10-year workmanship guarantee.</p>
+        <div class="service-price">Free survey · Finance available</div>
+      </div>
+      <div class="service-card fade d1">
+        <span class="service-icon">🌡️</span>
+        <div class="service-name">Landlord Gas Safety Certificates</div>
+        <p class="service-desc">CP12 certificates issued same day. We work with letting agents and private landlords across Teesside. Competitive rates for portfolios.</p>
+        <div class="service-price">From £65 · Certificate same day</div>
+      </div>
+      <div class="service-card fade d2">
+        <span class="service-icon">🔧</span>
+        <div class="service-name">General Plumbing</div>
+        <p class="service-desc">Tap replacements, toilet repairs, cylinder replacements, unblocking drains, fitting appliances — no job too small.</p>
+        <div class="service-price">From £60 · Fixed-price jobs available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why-bg" id="about">
+  <div class="inner">
+    <div class="s-label" style="color:var(--orange)">Why Choose Us</div>
+    <h2 class="s-title" style="color:var(--white)">15 Years On Teesside.<br>We're Not Going Anywhere.</h2>
+    <div class="why-grid">
+      <div class="why-left fade">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div class="why-text"><strong>Gas Safe Registered</strong><p>Every engineer on our team is Gas Safe registered. We never cut corners on safety — your home and your family come first.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div class="why-text"><strong>Upfront, fixed pricing</strong><p>We quote before we start. No hidden charges, no surprises on the invoice. What we say is what you pay.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div class="why-text"><strong>We show up when we say</strong><p>No 8am-6pm windows. We give you a one-hour arrival time and we stick to it. Your time matters.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div class="why-text"><strong>All work guaranteed</strong><p>12-month guarantee on all labour. If something we've fixed develops a fault, we come back and sort it. Simple.</p></div>
+        </div>
+      </div>
+      <div class="fade d1">
+        <div class="why-right">
+          <div class="why-quote">"We built this business on doing the job right the first time."</div>
+          <div class="why-body">
+            <p>Marsh Plumbing started in 2009 with one van and a commitment to being the kind of plumber you'd actually recommend to your neighbour.</p>
+            <p>We've grown to a team of six engineers, all based in Middlesbrough, covering the whole of Teesside. Every job — whether it's a dripping tap or a full bathroom — gets the same attention.</p>
+          </div>
+          <p class="why-sig">— Tom Marsh, Founder</p>
+        </div>
+        <div class="why-stats">
+          <div class="wstat"><span class="wstat-n">15+</span><span class="wstat-l">Years trading</span></div>
+          <div class="wstat"><span class="wstat-n">6</span><span class="wstat-l">Qualified engineers</span></div>
+          <div class="wstat"><span class="wstat-n">490+</span><span class="wstat-l">5-star reviews</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews-bg">
+  <div class="inner">
+    <div class="s-label">Customer Reviews</div>
+    <h2 class="s-title">What Teesside Says</h2>
+    <div class="rev-grid">
+      <div class="rev-card fade">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Boiler packed in on a Sunday night. Tom was here by 8am Monday, had the part on the van, and it was fixed by 10am. Absolute lifesaver. Will never use anyone else."</p>
+        <div class="rev-bottom"><span class="rev-name">Mark T., Middlesbrough</span><span class="rev-source">Google</span></div>
+      </div>
+      <div class="rev-card fade d1">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Had a full bathroom fitted. From quote to completion was two weeks. Tidy workers, no mess left behind, and it looks incredible. Quoted £200 less than two other companies too."</p>
+        <div class="rev-bottom"><span class="rev-name">Claire B., Stockton</span><span class="rev-source">Checkatrade</span></div>
+      </div>
+      <div class="rev-card fade d2">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Use them for all my rental properties — gas certs, boiler services, the lot. Always on time, always professional, always competitive on price. Wouldn't go anywhere else."</p>
+        <div class="rev-bottom"><span class="rev-name">David H., Landlord</span><span class="rev-source">Google</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="inner">
+    <div class="contact-grid">
+      <div class="fade">
+        <div class="s-label">Get In Touch</div>
+        <h2 class="s-title" style="margin-bottom:2.5rem">Free Quote.<br>No Obligation.</h2>
+        <div class="info-row">
+          <div class="info-lbl">Phone</div>
+          <div class="info-val"><a href="tel:01642000000"><strong>01642 000 000</strong></a><br><span style="font-size:.8rem;color:var(--muted)">24/7 for emergencies</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-lbl">Email</div>
+          <div class="info-val"><a href="mailto:hello@marshplumbing.co.uk">hello@marshplumbing.co.uk</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-lbl">Area Covered</div>
+          <div class="info-val">Middlesbrough, Stockton, Darlington,<br>Hartlepool, Redcar &amp; all of Teesside</div>
+        </div>
+        <div class="info-row" style="border-bottom:none">
+          <div class="info-lbl">Response Time</div>
+          <div class="info-val">Same-day quotes · Emergency 1hr response</div>
+        </div>
+        <div class="map-wrap">
+          <div class="map-visual">
+            <div class="map-grid"></div>
+            <div class="map-pin"></div>
+          </div>
+          <a class="map-cta" href="https://maps.google.com/maps?q=Middlesbrough+UK" target="_blank" rel="noopener">
+            <span>Based in Middlesbrough · Covering all Teesside</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="fade d1">
+        <form class="form" onsubmit="handleForm(event)">
+          <div class="f-row">
+            <div class="f-group"><label>First name</label><input type="text" placeholder="Mark" required></div>
+            <div class="f-group"><label>Last name</label><input type="text" placeholder="Thompson" required></div>
+          </div>
+          <div class="f-row">
+            <div class="f-group"><label>Phone</label><input type="tel" placeholder="07700 000000" required></div>
+            <div class="f-group"><label>Email</label><input type="email" placeholder="mark@email.com"></div>
+          </div>
+          <div class="f-group">
+            <label>Service needed</label>
+            <select>
+              <option value="">Select a service</option>
+              <option>Boiler repair / service</option>
+              <option>New boiler installation</option>
+              <option>Bathroom installation</option>
+              <option>Emergency leak / burst pipe</option>
+              <option>Central heating system</option>
+              <option>Landlord gas safety certificate</option>
+              <option>General plumbing</option>
+              <option>Other — I'll explain below</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>Your address / postcode</label>
+            <input type="text" placeholder="e.g. TS1 3RA">
+          </div>
+          <div class="f-group">
+            <label>Tell us about the job</label>
+            <textarea placeholder="Describe the problem or work needed — the more detail the better so we can give you an accurate quote..."></textarea>
+          </div>
+          <button type="submit" class="f-submit" id="fsub">Request Free Quote</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-logo">Marsh <em>Plumbing</em></div>
+    <p class="foot-copy">© 2024 Marsh Plumbing & Heating Ltd, Middlesbrough. Gas Safe Registered.</p>
+    <ul class="foot-links">
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#">Checkatrade</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+function toggleNav(){document.getElementById('mobNav').classList.toggle('open');document.getElementById('ham').classList.toggle('open')}
+function closeNav(){document.getElementById('mobNav').classList.remove('open');document.getElementById('ham').classList.remove('open')}
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),i*80)})},{threshold:0.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+function handleForm(e){
+  e.preventDefault();
+  const b=document.getElementById('fsub');
+  b.textContent="Quote request received — we'll call you within 2 hours";
+  b.style.background='#1B2F45';b.disabled=true;
+}
+</script>
+</body>
+</html>
